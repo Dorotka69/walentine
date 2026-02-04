@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>💖 Varia 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        font-family: 'Arial', sans-serif;
+        background-color: #ffc0cb; /* różowe tło */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .card {
+        background: rgba(255,255,255,0.15);
+        padding: 35px 25px;
+        border-radius: 25px;
+        text-align: center;
+        max-width: 350px;
+        backdrop-filter: blur(8px);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        animation: fadeIn 1.5s ease;
+        position: relative;
+        z-index: 10;
+    }
+
+    h1 {
+        font-size: 2em;
+        margin-bottom: 10px;
+    }
+
+    p {
+        font-size: 1.15em;
+        margin-bottom: 25px;
+    }
+
+    button {
+        font-size: 1.05em;
+        padding: 12px 24px;
+        margin: 8px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: transform 0.2s;
+        position: absolute;
+    }
+
+    #yes {
+        background: #ff4d6d;
+        color: white;
+        position: static;
+        margin: 8px;
+    }
+
+    #yes:hover {
+        transform: scale(1.08);
+    }
+
+    #no {
+        background: white;
+        color: #ff4d6d;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .heart {
+        position: absolute;
+        font-size: 18px;
+        animation: float 6s linear infinite;
+        opacity: 0.7;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(100vh); opacity: 0; }
+        50% { opacity: 1; }
+        100% { transform: translateY(-10vh); opacity: 0; }
+    }
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h1>Varia… 💖</h1>
+    <p>
+        Od kiedy jesteś obok,<br>
+        wszystko jest cieplejsze.<br><br>
+        Mam jedno pytanie…
+    </p>
+    <p><strong>Czy zostaniesz moją Walentynką? 💘</strong></p>
+
+    <button id="yes">TAK 💕</button>
+    <button id="no">NIE 🙈</button>
+</div>
+
+<script>
+const yesBtn = document.getElementById('yes');
+const noBtn = document.getElementById('no');
+
+// Po kliknięciu TAK
+yesBtn.addEventListener('click', () => {
+    document.body.innerHTML = `
+        <div style="text-align:center; padding:30px; color:white;">
+            <h1>🥰 Varia ❤️</h1>
+            <p style="font-size:1.4em;">
+                Oficjalnie… jesteś moją Walentynką! 💖
+            </p>
+            <p style="font-size:1.1em;">
+                Do zobaczenia 14 lutego 💌
+            </p>
+        </div>
+    `;
+});
+
+// Uciekający przycisk NIE
+const moveNoButton = (e) => {
+    const btnRect = noBtn.getBoundingClientRect();
+    const distance = 100; // jak daleko przycisk ucieknie
+
+    const mouseX = e.clientX;
+    const mouseY = e.clientY;
+
+    let newX = btnRect.left;
+    let newY = btnRect.top;
+
+    // jeśli myszka zbliży się na <100px, przesuń przycisk
+    if (Math.abs(mouseX - (btnRect.left + btnRect.width/2)) < distance &&
+        Math.abs(mouseY - (btnRect.top + btnRect.height/2)) < distance) {
+
+        newX = Math.random() * (window.innerWidth - btnRect.width);
+        newY = Math.random() * (window.innerHeight - btnRect.height);
+
+        noBtn.style.left = newX + 'px';
+        noBtn.style.top = newY + 'px';
+    }
+};
+
+document.addEventListener('mousemove', moveNoButton);
+
+// Serduszka spadające z góry
+setInterval(() => {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.innerText = '❤️';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = (4 + Math.random() * 3) + 's';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 7000);
+}, 350);
+</script>
+
+</body>
+</html>
